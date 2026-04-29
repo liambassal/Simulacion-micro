@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Oligopolio ABM - Simulación Espacial</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <!-- D3.js -->
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Columna Izquierda: Controles -->
+        <aside class="panel glass-panel controls-panel">
+            <header>
+                <h1>Oligopolio ABM</h1>
+                <p class="subtitle">Efecto Lunes & Colusión Tácita</p>
+            </header>
+
+            <section class="control-group">
+                <h3>Ejecución</h3>
+                <div class="btn-group">
+                    <button id="btn-play" class="btn primary">▶ Play</button>
+                    <button id="btn-pause" class="btn secondary">⏸ Pause</button>
+                    <button id="btn-step" class="btn secondary">⏭ Step</button>
+                </div>
+                <div class="btn-group mt-2">
+                    <button id="btn-reset" class="btn danger">↺ Reset</button>
+                </div>
+            </section>
+
+            <section class="control-group">
+                <h3>Escenarios Rápidos</h3>
+                <button id="btn-scen1" class="btn scenario">🛡️ Escenario 1: Guerra de Precios</button>
+                <button id="btn-scen2" class="btn scenario">⚖️ Escenario 2: Estabilización (TFT)</button>
+            </section>
+
+            <section class="control-group">
+                <h3>Parámetros del Juego (Dilema)</h3>
+                <div class="slider-row">
+                    <label>Tentación (T): <span id="val-t">5</span></label>
+                    <input type="range" id="param-t" min="0" max="10" step="0.5" value="5">
+                </div>
+                <div class="slider-row">
+                    <label>Recompensa (R): <span id="val-r">3</span></label>
+                    <input type="range" id="param-r" min="0" max="10" step="0.5" value="3">
+                </div>
+                <div class="slider-row">
+                    <label>Castigo (P): <span id="val-p">1</span></label>
+                    <input type="range" id="param-p" min="0" max="10" step="0.5" value="1">
+                </div>
+                <div class="slider-row">
+                    <label>Sucker (S): <span id="val-s">0</span></label>
+                    <input type="range" id="param-s" min="0" max="10" step="0.5" value="0">
+                </div>
+            </section>
+            
+            <section class="control-group">
+                <h3>Comportamiento</h3>
+                <div class="slider-row">
+                    <label>Intensidad Imitación (β): <span id="val-beta">1.0</span></label>
+                    <input type="range" id="param-beta" min="0.1" max="5" step="0.1" value="1.0">
+                </div>
+            </section>
+        </aside>
+
+        <!-- Columna Central: Visualización -->
+        <main class="visualization-panel">
+            <div id="d3-container"></div>
+            
+            <!-- Leyenda flotante -->
+            <div class="legend glass-panel">
+                <div class="legend-item"><span class="color-box strat-c"></span> Cooperación (Precio Alto)</div>
+                <div class="legend-item"><span class="color-box strat-d"></span> Traición (Guerra Precios)</div>
+                <div class="legend-item"><span class="color-box strat-tft"></span> Tit-for-Tat (Sigue mercado)</div>
+            </div>
+        </main>
+
+        <!-- Columna Derecha: Dashboard -->
+        <aside class="panel glass-panel stats-panel">
+            <header>
+                <h2>Dashboard Estadístico</h2>
+                <div class="round-counter">Ronda: <span id="round-display">0</span></div>
+            </header>
+
+            <section class="stats-group">
+                <h3>Distribución Actual</h3>
+                <div class="stat-row">
+                    <span>Cooperadores (C)</span>
+                    <span id="stat-c-pct" class="stat-value text-c">0%</span>
+                </div>
+                <div class="stat-row">
+                    <span>Traidores (D)</span>
+                    <span id="stat-d-pct" class="stat-value text-d">0%</span>
+                </div>
+                <div class="stat-row">
+                    <span>Tit-for-Tat (TFT)</span>
+                    <span id="stat-tft-pct" class="stat-value text-tft">0%</span>
+                </div>
+            </section>
+
+            <section class="chart-container">
+                <canvas id="historyChart"></canvas>
+            </section>
+            
+            <section class="stats-group mt-auto">
+                <h3>Análisis en Vivo</h3>
+                <p id="analysis-text" class="analysis-text">Inicia la simulación para analizar el comportamiento del mercado.</p>
+            </section>
+        </aside>
+    </div>
+
+    <script src="simulation.js"></script>
+</body>
+</html>
